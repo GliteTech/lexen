@@ -35,3 +35,8 @@ The author workbook `The_48_items.xlsx` served as an independent check. All five
 matched the 48 rows in its `Items` sheet, columns B, F, G, I, and J, after sorting by item ID.
 The workbook SHA-256 was `1ec13c1524302770736bb2d1f5dac69b8c1b1a3567d8cde8a322644fa802f68a`.
 The XML files in this repository suffice to reproduce the result.
+
+## Journal Table 5
+
+The [Table 5 reproduction instructions](table-5/README.md) identify the archived prediction
+files and explain how to verify all 11 systems against the three gold layers.
