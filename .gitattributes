@@ -1,2 +1,5 @@
 *.gz binary
 *.pdf binary
+data/lexen-v1/items.jsonl text eol=lf
+data/lexen-v2/*.tsv text eol=lf
+data/lexen-v2/*.jsonl text eol=lf

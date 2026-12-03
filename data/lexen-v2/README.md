@@ -1,4 +1,18 @@
-# lexEN v2 exclusion list
+# lexEN v2 scoring items
+
+The [canonical scoring file](items.jsonl) contains 4,813 targets. To build and verify it from
+the pinned v1 JSONL and exclusion list, run these commands from the repository root.
+
+```bash
+uv run python scripts/build_v2_items.py
+uv run python scripts/build_v2_items.py --verify
+```
+
+Each retained record preserves its v1 bytes and position relative to the other retained records.
+All 211 changes to Maru gold labels are present. The SHA-256 of the canonical JSONL is
+`870e539da0e6f6e2c6b8f91c2a64fbd7d38bae511aa12c00092e781ad73f0a99`.
+
+## Exclusion list
 
 The [exclusion list](lexen-v2-exclusions.tsv) identifies the 48 v1 targets for which Maru et al.
 changed the lemma or part of speech supplied by Raganato et al. These changes affect which WordNet

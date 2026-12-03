@@ -88,3 +88,12 @@ def artifact_records_for_paths(
         for path in sorted(paths)
         if path.is_file()
     ]
+
+
+def read_pinned(path: Path, sha256: str) -> bytes:
+    """Read the exact bytes that will be consumed, checking their identity first."""
+    data = path.read_bytes()
+    actual = hashlib.sha256(data).hexdigest()
+    if actual != sha256:
+        raise ValueError(f"{path}: expected SHA-256 {sha256}, got {actual}")
+    return data
