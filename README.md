@@ -7,18 +7,24 @@ lexEN is a lexicographer-reviewed English Word Sense Disambiguation (WSD) benchm
 [Maru et al. 2022 ALL_NEW / ALLamended](sources/maru2022/original/). It is designed for evaluating
 systems that assign WordNet 3.0 sense keys to ambiguous English words in context.
 
-The benchmark keeps the standard [Raganato-style evaluation format](exports/raganato/lexen-v1/)
-while adding a richer [canonical JSONL artifact](data/lexen-v1/items.jsonl) with source-label
-lineage, professional review evidence, and [Glite coarse-sense mappings](sources/glite-coarsening/).
+## Choose a dataset version
 
-Current release: [`lexen-v1`](data/lexen-v1/).
+| Dataset | Scoring items | Use |
+| --- | ---: | --- |
+| [lexen-v1](https://github.com/GliteTech/lexen/releases/tag/lexen-v1) | 4,861 | Published release used in the [preprint](https://arxiv.org/abs/2609.17554). |
+| [lexen-v2](data/lexen-v2/README.md) | 4,813 | Journal benchmark, release candidate. Use for comparing archived predictions under Raganato, Maru2022, and lexEN labels. |
+
+Maru et al. changed the target lemma or part of speech on 48 v1 items. A system run on the original
+Raganato inputs and a system run on Maru's inputs could therefore choose from different WordNet
+senses. V2 excludes those targets and keeps every other v1 record byte for byte, including all 211
+lexEN label corrections. See the [48-item exclusion list](data/lexen-v2/lexen-v2-exclusions.tsv).
 
 ## What This Dataset Is For
 
 Use lexEN to evaluate English all-words WSD systems against a benchmark whose highest-risk labels
 were manually checked by professional lexicographers.
 
-The primary scoring label is `labels.lexen_gold`. Each [retained item](data/lexen-v1/items.jsonl)
+The primary scoring label is `labels.lexen_gold`. Each [retained v2 item](data/lexen-v2/items.jsonl)
 also keeps:
 
 * `labels.raganato_original`: the original Raganato ALL label for the same instance ID.
@@ -30,18 +36,16 @@ also keeps:
 
 ## Release Counts
 
-| Count | Value |
-| --- | ---: |
-| Maru2022 source items | 4,917 |
-| Retained lexEN benchmark items | 4,861 |
-| Suspicious items reviewed by lexicographers | 363 |
-| Unreviewed items kept from Maru2022 | 4,554 |
-| Reviewed retained items | 307 |
-| Reviewed items removed | 56 |
-| Retained labels changed from Maru2022 | 211 |
+| Scoring set | v1 | v2 |
+| --- | ---: | ---: |
+| Retained benchmark items | 4,861 | 4,813 |
+| Unreviewed items with Maru2022 labels | 4,554 | 4,507 |
+| Reviewed items retained for scoring | 307 | 306 |
+| Retained labels changed from Maru2022 | 211 | 211 |
 
-Reviewed items are removed when at least two reviewers mark the item unanswerable, or when no
-fine-grained sense set receives support from at least two reviewers.
+Three lexicographers reviewed 363 of the 4,917 Maru2022 source items. Adjudication removed 56
+because reviewers could not answer or reach consensus. The 48 later exclusions came from the v1
+scoring set, including one reviewed item whose reviewers agreed with the Maru2022 gold.
 
 ## How lexEN Was Built
 
@@ -77,10 +81,12 @@ The construction process is:
    * replace the label when at least two reviewers choose the same non-empty sense set;
    * remove the reviewed item when at least two reviewers mark it unanswerable;
    * remove the reviewed item when no fine-grained sense set receives two-reviewer support.
-7. Build the [canonical JSONL artifact](data/lexen-v1/items.jsonl),
+7. Build the v1 [canonical JSONL artifact](data/lexen-v1/items.jsonl),
    [Raganato-compatible export](exports/raganato/lexen-v1/),
    [SenseBench export](exports/sensebench/lexen-v1/), and
    [removed-items audit sidecar](exports/raganato/lexen-v1/lexen-v1.removed.json).
+8. For the journal benchmark, exclude the 48 v1 items with changed inputs and generate the
+   [v2 scoring artifacts](data/lexen-v2/README.md).
 
 ## Suspicious-Item Selection
 
@@ -144,28 +150,21 @@ The [three-reviewer agreement report](reports/rf-pw-ph-2026-06-13/) is available
 
 ## Dataset Artifacts
 
-Primary artifact:
-
-* [`data/lexen-v1/items.jsonl`](data/lexen-v1/items.jsonl)
-
-Each line is one retained benchmark item. The schema is documented in
-[`docs/schema.md`](docs/schema.md).
-
-Additional release files:
-
-| Path | Purpose |
+| v2 artifact | Use |
 | --- | --- |
-| [`data/lexen-v1/dataset.json`](data/lexen-v1/dataset.json) | Release metadata, counts, source hashes, output hashes, and label policy. |
-| [`data/lexen-v1/reviews.jsonl`](data/lexen-v1/reviews.jsonl) | Normalized RF/PW/PH review evidence for all 363 reviewed items. |
-| [`exports/raganato/lexen-v1/lexen-v1.data.xml`](exports/raganato/lexen-v1/lexen-v1.data.xml) | Raganato-style XML with removed reviewed targets excluded as scoring instances. |
-| [`exports/raganato/lexen-v1/lexen-v1.gold.key.txt`](exports/raganato/lexen-v1/lexen-v1.gold.key.txt) | Raganato-style gold key using `lexen_gold`. |
-| [`exports/raganato/lexen-v1/lexen-v1.removed.json`](exports/raganato/lexen-v1/lexen-v1.removed.json) | Audit sidecar for reviewed items removed from scoring. |
-| [`exports/sensebench/lexen-v1/items.jsonl`](exports/sensebench/lexen-v1/items.jsonl) | Compact SenseBench-compatible export. |
-| [`sources/manifest.json`](sources/manifest.json) | Machine-readable source manifest with package-level provenance and hashes. |
+| [Canonical items](data/lexen-v2/items.jsonl) | Full records with all three label layers, context, review evidence, and candidate senses. GitHub asset name: `lexen-v2-canonical-items.jsonl`. |
+| [SenseBench export](exports/sensebench/lexen-v2/items.jsonl) | Compact records for the SenseBench loader. GitHub asset name: `items.jsonl`. |
+| [Raganato XML](exports/raganato/lexen-v2/lexen-v2.data.xml) and [gold key](exports/raganato/lexen-v2/lexen-v2.gold.key.txt) | Standard WSD scoring inputs. Excluded targets remain in the XML as context words. |
+| [Exclusions](data/lexen-v2/lexen-v2-exclusions.tsv) | Original and corrected lemma and part of speech for each excluded ID. |
+| [Release manifest](data/lexen-v2/dataset.json) | Parent release, exclusion rule, counts, sizes, and SHA-256 hashes. |
+
+The [v1 reviews](data/lexen-v1/reviews.jsonl) cover all 363 items reviewed. The
+[v1 removal sidecar](exports/raganato/lexen-v1/lexen-v1.removed.json) records the 56 adjudication
+removals. The [schema guide](docs/schema.md) describes both item formats.
 
 ## Loading The Dataset
 
-The release is mirrored on the Hugging Face Hub at
+The **v1** release is mirrored on the Hugging Face Hub at
 [`GliteTech/lexen`](https://huggingface.co/datasets/GliteTech/lexen). Its default config is the
 [SenseBench export](exports/sensebench/lexen-v1/items.jsonl): the same 4,861 items carrying the same
 `lexen_gold` labels as the canonical artifact, reshaped for scoring, with source labels and review
@@ -179,8 +178,8 @@ items = load_dataset("GliteTech/lexen", split="test", revision="lexen-v1")
 reviews = load_dataset("GliteTech/lexen", "reviews", split="test", revision="lexen-v1")
 ```
 
-Read the [canonical JSONL artifact](data/lexen-v1/items.jsonl) below instead when you need the
-candidate senses, the per-reviewer evidence or the Glite coarse mappings.
+For v2, use the [canonical JSONL artifact](data/lexen-v2/items.jsonl) when you need the candidate
+senses, the per-reviewer evidence or the Glite coarse mappings.
 
 Read the canonical JSONL artifact:
 
@@ -188,7 +187,7 @@ Read the canonical JSONL artifact:
 import json
 from pathlib import Path
 
-items_path = Path("data/lexen-v1/items.jsonl")
+items_path = Path("data/lexen-v2/items.jsonl")
 
 items = []
 with items_path.open(encoding="utf-8") as handle:
@@ -208,21 +207,21 @@ gold_by_id = {
 }
 ```
 
-Use the [Raganato-compatible export](exports/raganato/lexen-v1/) with existing WSD evaluation tools:
+Use the [Raganato-compatible export](exports/raganato/lexen-v2/) with existing WSD evaluation tools:
 
 ```bash
 python your_wsd_system.py \
-  --input exports/raganato/lexen-v1/lexen-v1.data.xml \
+  --input exports/raganato/lexen-v2/lexen-v2.data.xml \
   --output predictions.key.txt
 
 python your_scorer.py \
-  --gold exports/raganato/lexen-v1/lexen-v1.gold.key.txt \
+  --gold exports/raganato/lexen-v2/lexen-v2.gold.key.txt \
   --predictions predictions.key.txt
 ```
 
 ## Example Item
 
-This is an abbreviated retained item from [`data/lexen-v1/items.jsonl`](data/lexen-v1/items.jsonl).
+This is an abbreviated retained item from [`data/lexen-v2/items.jsonl`](data/lexen-v2/items.jsonl).
 The Maru2022 and original Raganato labels were `field%1:17:00::`; two reviewers selected
 `field%1:15:00::`, so lexEN uses that sense as `lexen_gold`.
 
@@ -309,45 +308,22 @@ The Maru2022 and original Raganato labels were `field%1:17:00::`; two reviewers 
 
 ## Reproducibility
 
-Install dependencies with `uv`, then run the release scripts:
+Verify the scoring files in a checkout with the command for the version you use:
 
 ```bash
-uv run python scripts/build_selection_source.py --verify
-uv run python scripts/build_source_manifest.py
-uv run python scripts/build_release.py --release lexen-v1
 uv run python scripts/verify_release.py --release lexen-v1
-uv run pytest
+uv run python scripts/verify_release.py --release lexen-v2
 ```
 
-Publish the release to the Hugging Face Hub with
-[`scripts/publish_to_huggingface.py`](scripts/publish_to_huggingface.py). The dataset card is
-generated from the release artifacts, so its counts, agreement figures and hashes cannot drift from
-the data:
+The [v2 guide](data/lexen-v2/README.md) gives the build commands in order. The
+[Table 5 reproduction](data/lexen-v2/table-5/README.md) verifies the three-label comparison from
+archived per-item predictions. For the original review, report, and v1 build workflow, see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
-```bash
-uv sync --extra huggingface
-uv run python scripts/publish_to_huggingface.py --dry-run
-uv run python scripts/publish_to_huggingface.py
-```
-
-Publication aborts unless `items.jsonl` still hashes to the value SenseBench pins, because changing
-that file in place would silently detach the Hub copy from every result already on the
-[leaderboard](https://sense-bench.com/). Ship a new release id instead.
-
-The [release verifier](scripts/verify_release.py) checks:
-
-* source-manifest hashes
-* release artifact hashes
-* expected counts
-* Raganato original label coverage
-* Maru2022 source label coverage
-* `lexen_gold` policy decisions
-* removed-item exclusion from scoring exports
-* Raganato XML and gold-key consistency
-* SenseBench export consistency
-* embedded review evidence
-* Glite label and candidate mappings
-* contamination-canary placement
+For v1 Hub maintenance, the [v1 publisher](scripts/publish_to_huggingface.py) and its
+[original instructions](https://github.com/GliteTech/lexen/blob/5f167270f1d39cd73788073ae14d65c8d8ad8729/README.md#reproducibility)
+are available at the pre-v2 revision. Use that revision when staging v1 so its datasheet and
+citation accompany the matching data.
 
 ## Contamination Canary
 
@@ -356,7 +332,8 @@ audits. In `lexen-v1`, it is stored in [`data/lexen-v1/dataset.json`](data/lexen
 repeated in canonical item and review rows, carried in the SenseBench export metadata, and inserted
 into the Raganato XML as an XML comment.
 
-The canary is metadata. It should not be included in WSD prompts or used as model input.
+V2 inherits the v1 canary in its retained rows and exports. The canary is metadata. It should not be
+included in WSD prompts or used as model input.
 
 ## Scope And Limitations
 
@@ -364,25 +341,16 @@ lexEN is an English WordNet 3.0 WSD benchmark. It is not a replacement for multi
 entity-linking, dictionary-definition ranking, or general lexical-semantic evaluation.
 
 Only the 363 [model-panel-suspicious](docs/selection.md) Maru2022 items were manually reviewed. The
-remaining 4,554 items keep the Maru2022 label. This is deliberate: lexEN is a targeted correction
-and audit layer over Maru2022, not a full reannotation of every Raganato item.
+4,554 unreviewed items kept the Maru2022 label in v1, and 4,507 of them contribute to v2 scores.
 
 The [Glite layer](sources/glite-coarsening/) is a separate coarse-sense view. The fine-grained
 WordNet scoring label remains `labels.lexen_gold.sense_keys`.
 
 ## Artifact Guide
 
-Start with the canonical dataset in [`data/lexen-v1/items.jsonl`](data/lexen-v1/items.jsonl). It is
-the richest artifact: each retained item includes original Raganato labels, Maru2022 labels, lexEN
-labels, review evidence where available, full context, WordNet candidates, and the Glite coarsening
-layer. Use [`data/lexen-v1/dataset.json`](data/lexen-v1/dataset.json) for release counts, label
-policy, hashes, and provenance pointers.
-
-For standard WSD scoring, use the Raganato export in
-[`exports/raganato/lexen-v1/`](exports/raganato/lexen-v1/). It contains the XML input file, the
-lexEN gold key, and a removed-items sidecar for audited targets excluded from scoring. For compact
-JSONL evaluation pipelines, use the SenseBench export in
-[`exports/sensebench/lexen-v1/items.jsonl`](exports/sensebench/lexen-v1/items.jsonl).
+For scoring files, hashes, and reconstruction instructions, see the
+[v2 artifact guide](data/lexen-v2/README.md). For the preprint's 4,861-item data, use the
+[v1 manifest](data/lexen-v1/dataset.json).
 
 To understand how the benchmark was built, read [`docs/provenance.md`](docs/provenance.md),
 [`docs/selection.md`](docs/selection.md), and [`docs/review-protocol.md`](docs/review-protocol.md).
@@ -403,7 +371,11 @@ is in [`src/lexen/`](src/lexen/), and release-policy tests are in [`tests/`](tes
 
 ## Citation
 
-If you use lexEN, cite this repository and the upstream Maru et al. 2022 benchmark:
+Report the dataset version and item count alongside each score. For the journal benchmark cite
+*lexEN: A Lexicographer-Reviewed English WSD Evaluation Dataset*, version `lexen-v2`
+([dataset citation](CITATION.cff)). For scores on the preprint benchmark cite the
+[4,861-item v1 release](https://github.com/GliteTech/lexen/releases/tag/lexen-v1). Also credit the
+upstream Maru et al. 2022 benchmark:
 
 ```bibtex
 @inproceedings{maru-etal-2022-nibbling,
@@ -437,7 +409,7 @@ evaluation under source-package terms recorded in [`sources/manifest.json`](sour
 [Maru2022 ALLamended](sources/maru2022/original/details.json) is recorded as CC-BY-NC-4.0 in the
 [source manifest](sources/manifest.json). The [Maru et al. paper files](sources/maru2022/papers/)
 are recorded as CC-BY-4.0. Source-package hashes and terms are part of the
-[release metadata](data/lexen-v1/dataset.json).
+[v1 release metadata](data/lexen-v1/dataset.json).
 
 ## Additional Documentation
 

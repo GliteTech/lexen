@@ -2,6 +2,17 @@
 
 All notable dataset and tooling changes are recorded here.
 
+## lexen-v2 (release candidate)
+
+* Exclude 48 of the 4,861 v1 scoring items whose target lemma or part of speech changed between
+  Raganato ALL and Maru ALLamended. This makes frozen predictions comparable across the three gold
+  layers on 4,813 items. The [exclusion list](data/lexen-v2/lexen-v2-exclusions.tsv) records each ID
+  and both versions of its target.
+* Preserve the bytes and order of every retained canonical row, including all 211 lexEN label
+  corrections. The original review covered 363 items and removed 56 during adjudication.
+* Add the [v2 release manifest and export guide](data/lexen-v2/README.md) and the
+  [journal Table 5 reproduction](data/lexen-v2/table-5/README.md).
+
 ## lexen-v1 - 2026-06-13
 
 Initial lexEN release.

@@ -30,9 +30,22 @@ lexEN v1 follows this chain:
 * The release builder applies the three-annotator label/removal policy and writes canonical JSONL, a
   removed-items sidecar, and Raganato and SenseBench exports.
 
+## Derivation of lexEN v2
+
+Join the 4,917 instances in Maru ALLamended to Raganato ALL by instance ID and compare their literal
+lemma and part-of-speech attributes. Of the 48 changed targets, 10 changed lemma only, 14 changed
+part of speech only, and 24 changed both. All 48 were retained in v1. Excluding them from the 4,861
+v1 scoring rows yields 4,813 v2 rows with the same IDs, labels, and relative order as those rows in
+v1. The 56 original adjudication removals precede this step.
+
+The [exclusion TSV](../data/lexen-v2/lexen-v2-exclusions.tsv) records both input forms for each ID.
+The [v2 manifest](../data/lexen-v2/dataset.json) pins the parent scoring file and identifies the
+five v2 artifacts by size and SHA-256. See the
+[reconstruction commands](../data/lexen-v2/README.md).
+
 ## Versioned Inputs
 
-The release is derived from these versioned inputs:
+The v1 release is derived from these versioned inputs:
 
 * `sources/maru2022/original/`
 * `sources/maru2022/papers/`
