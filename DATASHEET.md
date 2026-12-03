@@ -20,7 +20,7 @@ error analysis, and research on fine-grained versus coarse-grained sense distinc
 Maru2022 ALLamended contains 4,917 source items. Three lexicographers reviewed 363 of them.
 Adjudication removed 56 reviewed items, leaving 4,861 targets for the preprint benchmark.
 
-| Scoring set | v1 (preprint) | v2 (journal release candidate) |
+| Scoring set | v1 (preprint) | v2 (journal) |
 | --- | ---: | ---: |
 | Total | 4,861 | 4,813 |
 | Unreviewed | 4,554 | 4,507 |

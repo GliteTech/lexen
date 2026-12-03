@@ -6,7 +6,8 @@ authors:
   - family-names: "Philippov"
     given-names: "Vassili"
 version: "lexen-v2"
-url: "https://github.com/GliteTech/lexen"
+date-released: "2026-12-03"
+url: "https://github.com/GliteTech/lexen/releases/tag/lexen-v2"
 license: "CC-BY-NC-4.0"
 references:
   - type: conference-paper

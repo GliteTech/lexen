@@ -2,7 +2,7 @@
 
 All notable dataset and tooling changes are recorded here.
 
-## lexen-v2 (release candidate)
+## lexen-v2 - 2026-12-03
 
 * Exclude 48 of the 4,861 v1 scoring items whose target lemma or part of speech changed between
   Raganato ALL and Maru ALLamended. This makes frozen predictions comparable across the three gold

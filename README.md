@@ -12,7 +12,7 @@ systems that assign WordNet 3.0 sense keys to ambiguous English words in context
 | Dataset | Scoring items | Use |
 | --- | ---: | --- |
 | [lexen-v1](https://github.com/GliteTech/lexen/releases/tag/lexen-v1) | 4,861 | Published release used in the [preprint](https://arxiv.org/abs/2609.17554). |
-| [lexen-v2](data/lexen-v2/README.md) | 4,813 | Journal benchmark, release candidate. Use for comparing archived predictions under Raganato, Maru2022, and lexEN labels. |
+| [lexen-v2](https://github.com/GliteTech/lexen/releases/tag/lexen-v2) | 4,813 | Journal benchmark. Use for comparing archived predictions under Raganato, Maru2022, and lexEN labels. |
 
 Maru et al. changed the target lemma or part of speech on 48 v1 items. A system run on the original
 Raganato inputs and a system run on Maru's inputs could therefore choose from different WordNet
