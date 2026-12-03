@@ -60,19 +60,20 @@ def write_json_object(*, path: Path, data: JsonObject) -> None:
     path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
 
 def write_jsonl_objects(*, path: Path, rows: Iterable[JsonObject]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open(mode="w", encoding="utf-8") as handle:
+    with path.open(mode="w", encoding="utf-8", newline="\n") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
 
 
 def artifact_record(*, path: Path, relative_to: Path) -> ArtifactRecord:
     return ArtifactRecord(
-        path=str(path.relative_to(relative_to)),
+        path=path.relative_to(relative_to).as_posix(),
         sha256=sha256_file(path=path),
         bytes=path.stat().st_size,
     )
@@ -88,3 +89,12 @@ def artifact_records_for_paths(
         for path in sorted(paths)
         if path.is_file()
     ]
+
+
+def read_pinned(path: Path, sha256: str) -> bytes:
+    """Read the exact bytes that will be consumed, checking their identity first."""
+    data = path.read_bytes()
+    actual = hashlib.sha256(data).hexdigest()
+    if actual != sha256:
+        raise ValueError(f"{path}: expected SHA-256 {sha256}, got {actual}")
+    return data

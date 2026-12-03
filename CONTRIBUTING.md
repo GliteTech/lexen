@@ -25,7 +25,7 @@ repository. New source artifacts should be accompanied by source metadata and ha
 
 ## Development Setup
 
-Install dependencies with `uv`, then run:
+Install dependencies with `uv`. Run the repository checks and verify the original v1 release:
 
 ```bash
 uv run ruff check .
@@ -38,6 +38,19 @@ uv run python scripts/build_release.py --release lexen-v1
 uv run python scripts/verify_release.py --release lexen-v1
 uv run flowmark --check README.md docs/ DATASHEET.md CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md
 ```
+
+Build the journal scoring set from the committed v1 artifacts, then verify the v2 release:
+
+```bash
+uv run python scripts/build_v2_exclusions.py --verify
+uv run python scripts/build_v2_items.py
+uv run python scripts/build_v2_sensebench.py
+uv run python scripts/build_v2_release.py
+uv run python scripts/verify_release.py --release lexen-v2
+```
+
+The [Table 5 instructions](data/lexen-v2/table-5/README.md) cover the additional archived
+predictions needed to verify the journal scores.
 
 If a change rebuilds release artifacts, commit the generated artifacts together with the source or
 script change that produced them.

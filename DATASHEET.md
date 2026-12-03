@@ -1,4 +1,4 @@
-# Datasheet For lexEN v1
+# Datasheet for lexEN v1 and v2
 
 ## Motivation
 
@@ -7,8 +7,8 @@ systems that assign WordNet 3.0 sense keys to ambiguous words in context.
 
 The dataset is built as a targeted verification layer over Maru et al. 2022 ALL_NEW / ALLamended.
 Maru2022 is used as the base benchmark. Selection: a model panel of three families - SANDWiCH;
-GPT-5.5; and a CatBoost ensemble of WSD models (ConSeC, ESCHER, BEM, MFS, gpt-5-mini) - flagged
-363 items for review via an S1-S6 waterfall (S1 55, S2 138, S3 41, S4 75, S5 48, S6 6; not flagged
+GPT-5.5; and a CatBoost ensemble of WSD models (ConSeC, ESCHER, BEM, MFS, gpt-5-mini) - flagged 363
+items for review via an S1-S6 waterfall (S1 55, S2 138, S3 41, S4 75, S5 48, S6 6; not flagged
 4,554). Three professional lexicographers independently reviewed those items under a shared
 protocol.
 
@@ -17,13 +17,20 @@ error analysis, and research on fine-grained versus coarse-grained sense distinc
 
 ## Composition
 
-lexEN v1 starts from 4,917 Maru2022 source items. The released scoring benchmark contains 4,861
-retained items:
+Maru2022 ALLamended contains 4,917 source items. Three lexicographers reviewed 363 of them.
+Adjudication removed 56 reviewed items, leaving 4,861 targets for the preprint benchmark.
 
-* 4,554 unreviewed items keep their Maru2022 label.
-* 307 reviewed items are retained after applying the three-reviewer policy.
-* 56 reviewed items are removed from scoring.
-* 211 retained labels differ from the Maru2022 label.
+| Scoring set | v1 (preprint) | v2 (journal) |
+| --- | ---: | ---: |
+| Total | 4,861 | 4,813 |
+| Unreviewed | 4,554 | 4,507 |
+| Reviewed and retained | 307 | 306 |
+| Retained labels changed from Maru2022 | 211 | 211 |
+
+For v2, comparing the upstream XML files identified 48 v1 targets whose lemma or part of speech
+changed between Raganato and Maru. Those changes affect the WordNet senses available to a system. V2
+excludes these targets from scoring. One had been reviewed and kept its Maru gold label. The
+original review decisions and all 211 retained label corrections carry forward.
 
 Each retained canonical item includes:
 
@@ -44,8 +51,8 @@ The upstream source files are the original Raganato ALL evaluation files and Mar
 files. The files are stored in their source formats under `sources/`.
 
 The suspicious-item set was flagged by running the model panel over all 4,917 Maru2022 items. The
-selection procedure is deterministic and documented in [`docs/selection.md`](docs/selection.md).
-The generated 4,917-row selection package is stored under [`sources/selection/`](sources/selection/).
+selection procedure is deterministic and documented in [`docs/selection.md`](docs/selection.md). The
+generated 4,917-row selection package is stored under [`sources/selection/`](sources/selection/).
 
 The 363 selected items were reviewed at [marureview.com](https://marureview.com/). The reviewer
 brief is preserved in [`docs/labeling-process.md`](docs/labeling-process.md) and
@@ -83,13 +90,10 @@ scoring label.
 
 ## Distribution
 
-The canonical release files are:
-
-* [`data/lexen-v1/items.jsonl`](data/lexen-v1/items.jsonl)
-* [`data/lexen-v1/dataset.json`](data/lexen-v1/dataset.json)
-* [`data/lexen-v1/reviews.jsonl`](data/lexen-v1/reviews.jsonl)
-* [`exports/raganato/lexen-v1/`](exports/raganato/lexen-v1/)
-* [`exports/sensebench/lexen-v1/items.jsonl`](exports/sensebench/lexen-v1/items.jsonl)
+The [v2 distribution guide](data/lexen-v2/README.md) links the canonical JSONL, SenseBench export,
+Raganato XML and gold key, exclusion list, and manifest. The [v1 release](data/lexen-v1/) retains
+the preprint scoring set and the [review evidence](data/lexen-v1/reviews.jsonl) for all 363 reviewed
+items.
 
 The source manifest in [`sources/manifest.json`](sources/manifest.json) records source package
 metadata, access status, licenses, and SHA-256 hashes.
@@ -107,18 +111,9 @@ CC-BY-4.0. WordNet 3.0 notices are included in [`NOTICE`](NOTICE).
 
 ## Maintenance
 
-The release is reproducible from committed source artifacts and scripts:
-
-```bash
-uv run python scripts/build_selection_source.py --verify
-uv run python scripts/build_source_manifest.py
-uv run python scripts/build_release.py --release lexen-v1
-uv run python scripts/verify_release.py --release lexen-v1
-uv run pytest
-```
-
-Future releases should preserve source-label lineage, removed-item sidecars, review provenance,
-release metadata hashes, and the contamination canary policy documented in the release metadata.
+Use the [contributor instructions](CONTRIBUTING.md) to rebuild either version. Verify the version
+used for your evaluation with `uv run python scripts/verify_release.py --release lexen-v1` or
+`uv run python scripts/verify_release.py --release lexen-v2`.
 
 ## Ethical And Quality Considerations
 

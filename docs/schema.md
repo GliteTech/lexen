@@ -1,7 +1,7 @@
 # lexEN Dataset Schema
 
-The canonical dataset file is `data/<release>/items.jsonl`. Each line is one JSON object. The
-current schema is `lexen.item.v2` for `lexen-v1`.
+The canonical dataset file is `data/<release>/items.jsonl`. Each line is one JSON object. The item
+schema is `lexen.item.v2` in both dataset releases, `lexen-v1` and `lexen-v2`.
 
 ## Item Record
 
@@ -142,6 +142,10 @@ Each removed item includes:
 Removed items remain in `data/lexen-v1/reviews.jsonl`, but they are absent from all benchmark
 scoring exports.
 
+The [v2 exclusion TSV](../data/lexen-v2/lexen-v2-exclusions.tsv) lists the retained v1 targets whose
+lemmas or parts of speech differ between the original and corrected XML. Its columns are `item_id`,
+`original_lemma`, `original_pos`, `corrected_lemma`, and `corrected_pos`.
+
 ## Compatibility Exports
 
 `exports/raganato/<release>/<release>.data.xml` contains only retained benchmark instances. Removed
@@ -155,7 +159,7 @@ shape expected by SenseBench.
 
 ## Metadata
 
-`data/<release>/dataset.json` stores:
+The [v1 manifest](../data/lexen-v1/dataset.json) stores:
 
 * release id, release type, schema version, and created date
 * contamination canary
@@ -166,5 +170,11 @@ shape expected by SenseBench.
 * report artifact checksums
 * output artifact checksums
 
-The verifier checks the checksums in `dataset.json` and `sources/manifest.json` against the files in
-the repository.
+The [v2 manifest](../data/lexen-v2/dataset.json) records `release_id`, `dataset_id`, `license_file`,
+the parent file and its SHA-256 under `derivation`, and the parent, excluded, and retained counts
+under `counts`. Its five `output_artifacts` entries identify the canonical data, exclusion list, and
+three export files by repository-relative path, byte length, and SHA-256. Review evidence and
+historical selection metadata remain in the v1 audit package.
+
+Run `uv run python scripts/verify_release.py --release lexen-v2` to check the v2 manifest against
+the scoring files.

@@ -1,25 +1,25 @@
 cff-version: 1.2.0
-message: "If you use lexEN, cite this dataset and the upstream Maru et al. 2022 benchmark."
+type: dataset
+message: "Cite this version of lexEN for the 4,813-item journal scoring set. Also cite the upstream Maru et al. (2022) benchmark listed in references."
 title: "lexEN: A Lexicographer-Reviewed English WSD Evaluation Dataset"
 authors:
   - family-names: "Philippov"
     given-names: "Vassili"
-version: "0.3.0"
-date-released: "2026-06-13"
-repository-code: "https://github.com/GliteTech/lexen"
+version: "lexen-v2"
+date-released: "2026-12-03"
+url: "https://github.com/GliteTech/lexen/releases/tag/lexen-v2"
 license: "CC-BY-NC-4.0"
-preferred-citation:
-  type: conference-paper
-  title: "Nibbling at the Hard Core of Word Sense Disambiguation"
-  authors:
-    - family-names: "Maru"
-      given-names: "Marco"
-    - family-names: "Conia"
-      given-names: "Simone"
-    - family-names: "Bevilacqua"
-      given-names: "Michele"
-    - family-names: "Navigli"
-      given-names: "Roberto"
-  conference:
-    name: "Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics"
-  year: 2022
+references:
+  - type: conference-paper
+    title: "Nibbling at the Hard Core of Word Sense Disambiguation"
+    authors:
+      - family-names: "Maru"
+        given-names: "Marco"
+      - family-names: "Conia"
+        given-names: "Simone"
+      - family-names: "Bevilacqua"
+        given-names: "Michele"
+      - family-names: "Navigli"
+        given-names: "Roberto"
+    doi: "10.18653/v1/2022.acl-long.324"
+    year: 2022
