@@ -1,0 +1,44 @@
+{
+  "counts": {
+    "excluded_from_parent": 48,
+    "parent_items": 4861,
+    "total_items": 4813
+  },
+  "dataset_id": "lexen",
+  "derivation": {
+    "exclusions": "data/lexen-v2/lexen-v2-exclusions.tsv",
+    "parent_items": "data/lexen-v1/items.jsonl",
+    "parent_items_sha256": "sha256:2b0db0220b94588b9ddd070fe882c6df4f69915078d06c4f74a3bcf2241eb627",
+    "parent_release_id": "lexen-v1",
+    "rule": "Exclude a retained v1 target when the lemma or part of speech differs between Raganato ALL and Maru ALLamended for the same instance ID. Preserve the gold labels, row contents, and order of the remaining v1 items."
+  },
+  "license_file": "LICENSE",
+  "output_artifacts": [
+    {
+      "bytes": 20877149,
+      "path": "data/lexen-v2/items.jsonl",
+      "sha256": "sha256:870e539da0e6f6e2c6b8f91c2a64fbd7d38bae511aa12c00092e781ad73f0a99"
+    },
+    {
+      "bytes": 2439,
+      "path": "data/lexen-v2/lexen-v2-exclusions.tsv",
+      "sha256": "sha256:5983b496db2f015656fb1edb82da5c604f107af34ec8240966e59e9a76022a39"
+    },
+    {
+      "bytes": 11060153,
+      "path": "exports/sensebench/lexen-v2/items.jsonl",
+      "sha256": "sha256:3b0671672722716c1cab7a8a75ce3f987e858c6de3b17aea086869eccad1e658"
+    },
+    {
+      "bytes": 1244683,
+      "path": "exports/raganato/lexen-v2/lexen-v2.data.xml",
+      "sha256": "sha256:ed030814337285280e786ab1a2573e7f7f350425d88febfff31fe2e4eb94a8e5"
+    },
+    {
+      "bytes": 221551,
+      "path": "exports/raganato/lexen-v2/lexen-v2.gold.key.txt",
+      "sha256": "sha256:0c1e0871e6f2bb68ef0051476ec975ee02773232b83dd5692b66b64516691da1"
+    }
+  ],
+  "release_id": "lexen-v2"
+}

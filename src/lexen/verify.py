@@ -48,9 +48,11 @@ from lexen.paths import (
     SOURCE_MANIFEST_FILENAME,
     SOURCES_DIRNAME,
     SUPPORTED_RELEASE_IDS,
+    V2_RELEASE_ID,
     XML_CANARY_PREFIX,
     XML_CANARY_SUFFIX,
 )
+from lexen.v2_release import verify_v2_release
 
 
 @dataclass(frozen=True, slots=True)
@@ -477,6 +479,8 @@ def verify_release(
     repo_root: Path = DEFAULT_REPO_ROOT,
     release_id: str = ACTIVE_RELEASE_ID,
 ) -> JsonObject:
+    if release_id == V2_RELEASE_ID:
+        return verify_v2_release(repo_root)
     if release_id not in SUPPORTED_RELEASE_IDS:
         known = ", ".join(sorted(SUPPORTED_RELEASE_IDS))
         raise ValueError(f"unsupported release {release_id}; known releases: {known}")

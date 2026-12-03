@@ -49,6 +49,25 @@ uv run python scripts/build_v2_sensebench.py --verify
 
 The export SHA-256 is `3b0671672722716c1cab7a8a75ce3f987e858c6de3b17aea086869eccad1e658`.
 
+## Raganato export and release verification
+
+The [Raganato XML](../../exports/raganato/lexen-v2/lexen-v2.data.xml) retains the full sentence
+context. The 48 targets excluded in the transition from v1 to v2 appear as ordinary `wf` tokens, preserving their text,
+lemma, part of speech, and position. The [gold key](../../exports/raganato/lexen-v2/lexen-v2.gold.key.txt)
+uses the canonical lexEN gold senses for each of the 4,813 scored instances.
+
+After building the canonical items and SenseBench export, generate the XML, gold key, and
+[release manifest](dataset.json) from the repository root:
+
+```bash
+uv run python scripts/build_v2_release.py
+uv run python scripts/verify_release.py --release lexen-v2
+```
+
+The verifier checks the manifest's derivation and counts and the size and SHA-256 of all five
+listed artifacts. It can also verify a separate copy using `--repo-root PATH` when the manifest
+and artifacts are stored at their repository-relative paths.
+
 ## Journal Table 5
 
 The [Table 5 reproduction instructions](table-5/README.md) identify the archived prediction

@@ -9,7 +9,8 @@ DEFAULT_REPO_ROOT: Path = PACKAGE_DIR.parents[1]
 
 DATASET_ID: str = "lexen"
 ACTIVE_RELEASE_ID: str = "lexen-v1"
-SUPPORTED_RELEASE_IDS: set[str] = {ACTIVE_RELEASE_ID}
+V2_RELEASE_ID: str = "lexen-v2"
+SUPPORTED_RELEASE_IDS: set[str] = {ACTIVE_RELEASE_ID, V2_RELEASE_ID}
 
 ITEM_SCHEMA_VERSION: str = "lexen.item.v2"
 REVIEW_SCHEMA_VERSION: str = "lexen.review.v2"

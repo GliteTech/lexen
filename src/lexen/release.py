@@ -615,7 +615,7 @@ def sensebench_record(*, item: JsonObject) -> JsonObject:
 
 def write_gold_key(*, path: Path, items: list[JsonObject]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open(mode="w", encoding="utf-8") as handle:
+    with path.open(mode="w", encoding="utf-8", newline="\n") as handle:
         for item in items:
             keys = item["labels"]["lexen_gold"]["sense_keys"]
             if not isinstance(keys, list) or len(keys) == 0:

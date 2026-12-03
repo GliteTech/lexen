@@ -60,6 +60,7 @@ def write_json_object(*, path: Path, data: JsonObject) -> None:
     path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -72,7 +73,7 @@ def write_jsonl_objects(*, path: Path, rows: Iterable[JsonObject]) -> None:
 
 def artifact_record(*, path: Path, relative_to: Path) -> ArtifactRecord:
     return ArtifactRecord(
-        path=str(path.relative_to(relative_to)),
+        path=path.relative_to(relative_to).as_posix(),
         sha256=sha256_file(path=path),
         bytes=path.stat().st_size,
     )
