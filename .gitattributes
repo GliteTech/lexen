@@ -3,5 +3,6 @@
 data/lexen-v1/items.jsonl text eol=lf
 data/lexen-v2/*.tsv text eol=lf
 data/lexen-v2/*.jsonl text eol=lf
+exports/sensebench/*/items.jsonl text eol=lf
 data/lexen-v2/table-5/*.tsv text eol=lf
 sources/model-panel/predictions/sandwich/ALL.key.txt text eol=lf

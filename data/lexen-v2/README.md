@@ -36,6 +36,19 @@ matched the 48 rows in its `Items` sheet, columns B, F, G, I, and J, after sorti
 The workbook SHA-256 was `1ec13c1524302770736bb2d1f5dac69b8c1b1a3567d8cde8a322644fa802f68a`.
 The XML files in this repository suffice to reproduce the result.
 
+## SenseBench export
+
+The [SenseBench JSONL](../../exports/sensebench/lexen-v2/items.jsonl) contains the same 4,813
+items in canonical order. Each row is generated from the canonical v2 file with the same
+converter used for v1. The retained rows are byte-identical to their v1 SenseBench records.
+
+```bash
+uv run python scripts/build_v2_sensebench.py
+uv run python scripts/build_v2_sensebench.py --verify
+```
+
+The export SHA-256 is `3b0671672722716c1cab7a8a75ce3f987e858c6de3b17aea086869eccad1e658`.
+
 ## Journal Table 5
 
 The [Table 5 reproduction instructions](table-5/README.md) identify the archived prediction

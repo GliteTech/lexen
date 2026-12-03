@@ -65,7 +65,7 @@ def write_json_object(*, path: Path, data: JsonObject) -> None:
 
 def write_jsonl_objects(*, path: Path, rows: Iterable[JsonObject]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open(mode="w", encoding="utf-8") as handle:
+    with path.open(mode="w", encoding="utf-8", newline="\n") as handle:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
 
